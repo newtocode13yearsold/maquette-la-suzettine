@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Suzettine – Gîte en baie de Somme à Noyelles-sur-Mer</title>
+<meta name="description" content="La Suzettine, gîte Gîtes de France pour 4 personnes à Noyelles-sur-Mer, en baie de Somme. Ancien corps de ferme rénové, 2 chambres, 84 m², terrasse, à 5 minutes à pied de la gare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mer: #3E6577;
+    --mer-fonce: #24404D;
+    --sable: #EFE6D2;
+    --sable-clair: #F8F4EA;
+    --salicorne: #6F8A4A;
+    --brique: #A8432F;
+    --texte: #22323A;
+    --doux: #5A6A70;
+    --blanc: #FFFDF8;
+    --titre: "Young Serif", Georgia, serif;
+    --corps: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --rayon: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--blanc);
+    color: var(--texte);
+    font-family: var(--corps);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--mer); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid var(--brique); outline-offset: 3px; border-radius: 4px;
+  }
+  h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.15; margin: 0 0 .5em; color: var(--mer-fonce); }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  h3 { font-size: 1.25rem; }
+  p { margin: 0 0 1em; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brique); margin-bottom: .6em; }
+  .todo { background: #FFF3C7; padding: 0 .3em; border-radius: 4px; font-style: normal; color: var(--texte); }
+
+  /* ---- Mock-up notice ---- */
+  .maquette { background: var(--mer-fonce); color: #fff; font-size: .9rem; }
+  .maquette p { margin: 0 auto; padding: 10px 20px; text-align: center; max-width: 1080px; }
+
+  /* ---- Header ---- */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,253,248,.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(36,64,77,.1);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .logo { font-family: var(--titre); font-size: 1.35rem; color: var(--mer-fonce); text-decoration: none; }
+  .top nav { display: flex; gap: 22px; align-items: center; }
+  .top nav a { color: var(--texte); text-decoration: none; font-weight: 500; font-size: .95rem; }
+  .top nav a:hover { color: var(--brique); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--brique); color: #fff; text-decoration: none; font-weight: 600;
+    border: 0; border-radius: 999px; padding: 12px 22px; font-size: 1rem; cursor: pointer;
+    font-family: inherit; transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: #8E3624; }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--mer-fonce); }
+  .top .btn { padding: 9px 18px; font-size: .92rem; }
+  .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--mer-fonce); }
+  .menu-btn svg { width: 26px; height: 26px; }
+
+  /* ---- Hero: the house itself ---- */
+  .hero { position: relative; min-height: 600px; display: flex; align-items: flex-end; color: #fff; background: var(--mer-fonce); overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 85%; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,36,44,.05) 30%, rgba(20,36,44,.78) 100%),
+                linear-gradient(90deg, rgba(20,36,44,.55) 0%, rgba(20,36,44,0) 65%);
+  }
+  .hero-inner { position: relative; z-index: 1; width: 100%; padding-top: 140px; padding-bottom: 110px; }
+  .hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 4.8rem); margin-bottom: .2em; text-shadow: 0 2px 20px rgba(0,0,0,.25); }
+  .hero .lead { font-size: clamp(1.1rem, 2.4vw, 1.35rem); max-width: 36ch; text-shadow: 0 1px 10px rgba(0,0,0,.3); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .label {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--blanc); color: var(--texte);
+    border-radius: 999px; padding: 6px 14px 6px 8px; font-size: .88rem; font-weight: 600; margin-bottom: 20px;
+  }
+  .label .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--salicorne); color: #fff; display: grid; place-items: center; font-size: .7rem; }
+
+  /* ---- Key facts ---- */
+  .facts { margin-top: -56px; position: relative; z-index: 2; }
+  .facts ul {
+    list-style: none; margin: 0; padding: 18px; background: var(--blanc); border-radius: var(--rayon);
+    box-shadow: 0 12px 40px rgba(36,64,77,.14);
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  }
+  .facts li { text-align: center; padding: 10px 6px; }
+  .facts strong { display: block; font-family: var(--titre); font-size: 1.7rem; font-weight: 400; color: var(--mer-fonce); line-height: 1.1; }
+  .facts span { font-size: .88rem; color: var(--doux); }
+  .facts .star { color: #C98A1B; }
+
+  section { padding: 84px 0; scroll-margin-top: 64px; }
+  section.alt { background: var(--sable-clair); }
+
+  /* ---- The gîte ---- */
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gallery button {
+    position: relative; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: zoom-in;
+    aspect-ratio: 4 / 3; background: var(--sable);
+  }
+  .gallery button.big { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .gallery button:hover img { transform: scale(1.04); }
+  .gallery .more {
+    position: absolute; right: 10px; bottom: 10px; background: rgba(20,36,44,.8); color: #fff;
+    font: 600 .85rem var(--corps); padding: 6px 12px; border-radius: 999px;
+  }
+
+  .rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .room { background: var(--blanc); border: 1px solid rgba(36,64,77,.12); border-radius: 10px; padding: 16px; }
+  .room h3 { font-size: 1.05rem; margin-bottom: .3em; }
+  .room p { margin: 0; font-size: .95rem; color: var(--doux); }
+
+  .classeur { display: flex; gap: 16px; align-items: flex-start; background: var(--sable-clair); border-left: 4px solid var(--salicorne); border-radius: 8px; padding: 16px 18px; margin-top: 22px; }
+  .classeur svg { width: 28px; height: 28px; flex: none; color: var(--salicorne); margin-top: 2px; }
+  .classeur p { margin: 0; font-size: .97rem; }
+
+  /* ---- Equipment ---- */
+  .equip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+  .equip div { background: var(--blanc); border-radius: var(--rayon); padding: 22px; border: 1px solid rgba(36,64,77,.08); }
+  .equip svg { width: 32px; height: 32px; color: var(--salicorne); margin-bottom: 10px; }
+  .equip h3 { margin-bottom: .25em; }
+  .equip p { margin: 0; color: var(--doux); font-size: .97rem; }
+
+  /* ---- Train band ---- */
+  .train { background: var(--mer-fonce); color: #EAF1F3; }
+  .train h2 { color: #fff; }
+  .train .split { align-items: center; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.07); border-radius: 10px; padding: 14px 16px; }
+  .steps .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--sable); color: var(--mer-fonce); display: grid; place-items: center; font-weight: 700; }
+  .steps strong { color: #fff; display: block; }
+
+  /* ---- Around ---- */
+  .around { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .card { background: var(--blanc); border-radius: var(--rayon); overflow: hidden; box-shadow: 0 4px 18px rgba(36,64,77,.08); display: flex; flex-direction: column; }
+  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .card .body { padding: 16px 18px 20px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: .3em; }
+  .card p { margin: 0; font-size: .95rem; color: var(--doux); }
+  .dist { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .dist li { background: var(--sable-clair); border: 1px solid rgba(36,64,77,.1); border-radius: 999px; padding: 7px 14px; font-size: .93rem; }
+  .dist b { color: var(--brique); }
+
+  /* ---- Reviews ---- */
+  .score { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; }
+  .score .big { font-family: var(--titre); font-size: 4rem; color: var(--mer-fonce); line-height: 1; }
+  .stars { color: #C98A1B; font-size: 1.4rem; letter-spacing: 2px; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .quote { margin: 0; background: var(--blanc); border-radius: var(--rayon); padding: 22px; box-shadow: 0 4px 18px rgba(36,64,77,.06); display: flex; flex-direction: column; gap: 12px; }
+  .quote p { margin: 0; font-family: var(--titre); font-size: 1.08rem; color: var(--mer-fonce); line-height: 1.4; }
+  .quote p::before { content: "« "; } .quote p::after { content: " »"; }
+  .quote figcaption { font-size: .88rem; color: var(--doux); margin-top: auto; }
+  .quote .stars { font-size: 1rem; }
+
+  /* ---- Prices + calendar ---- */
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  table.tarifs { width: 100%; border-collapse: collapse; background: var(--blanc); border-radius: var(--rayon); overflow: hidden; }
+  .tarifs th, .tarifs td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(36,64,77,.08); }
+  .tarifs th { background: var(--mer); color: #fff; font-weight: 600; font-size: .92rem; }
+  .tarifs td:last-child { text-align: right; font-weight: 600; white-space: nowrap; }
+  .small { font-size: .9rem; color: var(--doux); }
+  .incl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; font-size: .93rem; }
+  .incl h3 { font-family: var(--corps); font-weight: 700; font-size: .9rem; margin-bottom: .4em; }
+  .incl ul { margin: 0; padding-left: 1.1em; color: var(--doux); }
+
+  .cal { background: var(--blanc); border-radius: var(--rayon); padding: 18px; box-shadow: 0 4px 18px rgba(36,64,77,.08); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-head strong { font-family: var(--titre); font-weight: 400; font-size: 1.2rem; color: var(--mer-fonce); text-transform: capitalize; }
+  .cal-head button { background: var(--sable); border: 0; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; color: var(--mer-fonce); }
+  .cal-head button:disabled { opacity: .35; cursor: default; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .grid .dow { font-size: .75rem; color: var(--doux); font-weight: 600; padding: 4px 0; }
+  .grid .d { padding: 8px 0; border-radius: 8px; font-size: .92rem; background: #E7F0E0; color: #3E5427; }
+  .grid .d.pris { background: #F3DCD6; color: #8E3624; text-decoration: line-through; }
+  .grid .d.passe { background: transparent; color: #B4BDC0; }
+  .legend { display: flex; gap: 16px; margin-top: 12px; font-size: .85rem; color: var(--doux); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+
+  /* ---- Contact ---- */
+  .contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+  form { display: grid; gap: 14px; background: var(--blanc); padding: 24px; border-radius: var(--rayon); box-shadow: 0 4px 18px rgba(36,64,77,.08); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { font-weight: 600; font-size: .92rem; display: grid; gap: 6px; }
+  input, textarea, select {
+    font: inherit; font-weight: 400; padding: 11px 12px; border-radius: 8px; border: 1.5px solid rgba(36,64,77,.2); background: #fff; color: var(--texte); width: 100%;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  .host { display: flex; gap: 16px; align-items: center; margin: 22px 0; }
+  .host .av { width: 64px; height: 64px; border-radius: 50%; background: var(--salicorne); color: #fff; display: grid; place-items: center; font-family: var(--titre); font-size: 1.8rem; flex: none; }
+  .form-msg { margin: 0; font-size: .92rem; color: var(--salicorne); font-weight: 600; min-height: 1.4em; }
+
+  footer { background: var(--mer-fonce); color: #C9D8DD; padding: 40px 0 30px; font-size: .92rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+  footer a { color: #fff; }
+  footer .logo { color: #fff; }
+
+  /* ---- Photo viewer ---- */
+  .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(12,22,27,.94); display: none; align-items: center; justify-content: center; }
+  .viewer.open { display: flex; }
+  .viewer img { max-width: 92vw; max-height: 82vh; border-radius: 6px; object-fit: contain; }
+  .viewer button { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+  .viewer button:hover { background: rgba(255,255,255,.28); }
+  .viewer .close { top: 16px; right: 16px; }
+  .viewer .prev { left: 16px; top: 50%; transform: translateY(-50%); }
+  .viewer .next { right: 16px; top: 50%; transform: translateY(-50%); }
+  .viewer .count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font-size: .9rem; }
+
+  /* ---- Tablet ---- */
+  @media (max-width: 900px) {
+    .split, .prices, .contact { grid-template-columns: 1fr; gap: 32px; }
+    .equip { grid-template-columns: 1fr 1fr; }
+    .around { grid-template-columns: 1fr 1fr; }
+    .quotes { grid-template-columns: 1fr; }
+    .facts ul { grid-template-columns: repeat(3, 1fr); }
+  }
+  /* ---- Phone ---- */
+  @media (max-width: 720px) {
+    .menu-btn { display: block; }
+    .top nav {
+      display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+      background: var(--blanc); padding: 10px 20px 20px; gap: 0; border-bottom: 1px solid rgba(36,64,77,.1);
+      box-shadow: 0 12px 24px rgba(36,64,77,.1);
+    }
+    .top nav.open { display: flex; }
+    .top nav a { padding: 13px 0; border-bottom: 1px solid rgba(36,64,77,.07); font-size: 1.05rem; }
+    .top nav .btn { margin-top: 14px; padding: 13px; border: 0; }
+    .wrap { padding: 0 16px; }
+    section { padding: 60px 0; }
+    .hero { min-height: 560px; }
+    .hero > img { object-position: 30% center; }
+    .hero-inner { padding-top: 120px; padding-bottom: 90px; }
+    .hero .actions .btn { flex: 1 1 100%; }
+    .facts ul { grid-template-columns: repeat(2, 1fr); padding: 12px; }
+    .facts li:last-child { grid-column: 1 / -1; }
+    .equip, .around, .rooms, .row, .incl { grid-template-columns: 1fr; }
+    .tarifs th, .tarifs td { padding: 11px 12px; }
+    .viewer .prev, .viewer .next { top: auto; bottom: 8px; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="maquette">
+  <p>Maquette proposée à La&nbsp;Suzettine, faite à partir de votre fiche Gîtes de France (textes, photos et avis). Les passages <em class="todo">surlignés</em> sont à compléter ensemble.</p>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil">La Suzettine</a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav">
+      <a href="#gite">Le gîte</a>
+      <a href="#venir">Venir</a>
+      <a href="#autour">Autour</a>
+      <a href="#avis">Avis</a>
+      <a href="#tarifs">Tarifs</a>
+      <a class="btn" href="#contact">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+
+<section class="hero" style="padding:0">
+  <img src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-0_G201812_2d9bfac4f50d726f2cea57c0917fcfa5.jpg?itok=V9etu8fR" alt="La façade fleurie de La Suzettine, maison picarde en pierre et brique">
+  <div class="wrap hero-inner">
+    <div class="label"><span class="dot">✓</span>Gîtes de France depuis 2018 · réf.&nbsp;80G201812</div>
+    <h1>La Suzettine</h1>
+    <p class="lead">Un ancien corps de ferme rénové, pour 4 personnes, dans un petit village tranquille au cœur de la baie de Somme.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Demander mes dates</a>
+      <a class="btn ghost" href="#gite">Découvrir le gîte</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap facts">
+  <ul>
+    <li><strong>4</strong><span>personnes</span></li>
+    <li><strong>2</strong><span>chambres</span></li>
+    <li><strong>84&nbsp;m²</strong><span>de surface</span></li>
+    <li><strong>5&nbsp;min</strong><span>à pied de la gare</span></li>
+    <li><strong>4,7 <span class="star">★</span></strong><span>22 avis</span></li>
+  </ul>
+</div>
+
+<section id="gite">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Le gîte</p>
+      <h2>La maison de famille de Sylvaine</h2>
+      <p>Venez passer un moment agréable à La&nbsp;Suzettine. Sylvaine vous fera partager sa passion pour cette maison familiale, un ancien corps de ferme entièrement rénové, et Stéphane vous fera goûter les légumes de son jardin, selon la saison et la récolte.</p>
+      <p>Le gîte est mitoyen, avec une grande cour fermée de 360&nbsp;m² où la voiture reste à l’abri. Derrière la maison, une terrasse et une pelouse vous attendent pour les repas dehors.</p>
+      <div class="rooms">
+        <div class="room"><h3>Chambre 1</h3><p>Mansardée, 1 lit 160 × 200.</p></div>
+        <div class="room"><h3>Chambre 2</h3><p>Mansardée, 2 lits 90 × 190, communique avec la chambre 1.</p></div>
+        <div class="room"><h3>Rez-de-chaussée</h3><p>Cuisine aménagée, salon, salle d’eau avec sèche-serviettes, WC séparé.</p></div>
+        <div class="room"><h3>Dehors</h3><p>Terrasse de 13&nbsp;m², pelouse de 50&nbsp;m², barbecue et salon de jardin.</p></div>
+      </div>
+      <div class="classeur">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        <p><strong>Le classeur de Sylvaine</strong><br>Balades à pied et à vélo, visites pour les jours de pluie, recettes picardes et histoire de Noyelles-sur-Mer : tout est prêt dans le gîte pour profiter de la baie.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery">
+      <button class="big" data-i="2" aria-label="Agrandir : la maison et sa cour"><img src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-2_G201812_7f388b5c3813683a8c92da1c46bbb40a.jpg?itok=13kkT_N1" alt="La maison et sa cour fermée"></button>
+      <button data-i="3" aria-label="Agrandir : le salon"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-3_G201812_e74143e2f90324b723625d431ff04fc6.jpg?itok=gwGG8cVG" alt="Le salon"></button>
+      <button data-i="5" aria-label="Agrandir : la cuisine"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-5_G201812_b83ed717598fea1b61f64385e86ba6f8.jpg?itok=NeR7Y-1B" alt="La cuisine"></button>
+      <button data-i="7" aria-label="Agrandir : la chambre au grand lit"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-7_G201812_1c7bc0a182646ee648d331b7ae1414c8.jpg?itok=3lYSJQfd" alt="La chambre au lit de 160"></button>
+      <button data-i="9" aria-label="Agrandir : la chambre aux deux lits"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-9_G201812_3f6eece31ea2c359416531f54d637c0c.jpg?itok=Nfv6JDba" alt="La chambre aux deux lits"></button>
+      <button data-i="14" aria-label="Agrandir : la terrasse"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-14_G201812_e1221d2af5ddf59a819be59a9aafb581.jpg?itok=OeDzuZXV" alt="La terrasse derrière la maison"></button>
+      <button data-i="1" aria-label="Voir les 18 photos"><img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-1_G201812_57bb3df726699c85138a09e03acdf2c6.jpg?itok=0NReLfV0" alt="L’entrée fleurie"><span class="more">Voir les 18 photos</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Sur place</p>
+    <h2>Tout est prêt à votre arrivée</h2>
+    <div class="equip">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M9 20v-5h6v5"/></svg>
+        <h3>Lits faits</h3><p>Draps, serviettes de toilette et linge de table fournis.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 22v-4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>Chauffage compris</h3><p>Chauffage par géothermie, eau et électricité inclus dans le prix.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7.5h.01M10 7.5h.01"/></svg>
+        <h3>Cuisine équipée</h3><p>Réfrigérateur-congélateur, lave-vaisselle, micro-ondes, lave-linge.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+        <h3>Wi-Fi et télévision</h3><p>Pour préparer vos sorties ou suivre les marées.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M14 6h2"/></svg>
+        <h3>Abri vélos</h3><p>Un abri couvert et sécurisé, et une borne de recharge électrique à 400&nbsp;m.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        <h3>Animaux</h3><p>Les animaux ne sont pas acceptés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="train" id="venir">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" style="color:#F0C9B8">Venir sans voiture</p>
+      <h2>Le train vous dépose presque à la porte</h2>
+      <p>Noyelles-sur-Mer est sur la ligne Paris – Boulogne. Le gîte est à 5&nbsp;minutes à pied de la gare : pas besoin de voiture pour profiter de la baie.</p>
+      <p>De la même gare part le Chemin de fer de la Baie de Somme, le petit train à vapeur qui file vers Le&nbsp;Crotoy ou Saint-Valery-sur-Somme.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><strong>Train jusqu’à Noyelles-sur-Mer</strong>Ligne Paris – Abbeville – Boulogne.</div></li>
+      <li><span class="n">2</span><div><strong>5&nbsp;minutes à pied</strong>Le gîte est tout près de la gare, dans le village.</div></li>
+      <li><span class="n">3</span><div><strong>La baie à vélo</strong>Les pistes cyclables de la baie sont tout près, vos vélos dorment à l’abri.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="autour">
+  <div class="wrap">
+    <p class="eyebrow">Autour du gîte</p>
+    <h2>La baie de Somme, à deux coups de pédale</h2>
+    <div class="around">
+      <article class="card">
+        <img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-16_G201812_3ebf0a800f7caeb4733868ce2dd50779.jpg?itok=qs7BU5wJ" alt="La baie de Somme au coucher du soleil, barques sur l’eau">
+        <div class="body"><h3>La baie au coucher du soleil</h3><p>Saint-Valery-sur-Somme est à 5&nbsp;km, Le&nbsp;Crotoy à 7&nbsp;km, avec les pistes cyclables entre les deux.</p></div>
+      </article>
+      <article class="card">
+        <img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-17_G201812_90380e4e03cb291c34e38d7a69c900d5.jpg?itok=EVdxv0uy" alt="Un vieux bateau de pêche posé dans les prés salés">
+        <div class="body"><h3>Les prés salés</h3><p>Bateaux de pêche, marées, oiseaux : les balades du classeur de Sylvaine vous y emmènent.</p></div>
+      </article>
+      <article class="card">
+        <img loading="lazy" src="https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-15_G201812_78f9177b810860d5f83407da07b14cba.jpg?itok=gQIzauVR" alt="Légumes frais du jardin : courgette, carottes, herbes">
+        <div class="body"><h3>Les légumes du jardin</h3><p>Selon la saison, Stéphane vous fait goûter la récolte de son potager.</p></div>
+      </article>
+    </div>
+    <ul class="dist" aria-label="Distances depuis le gîte">
+      <li><b>5&nbsp;km</b> pêche</li>
+      <li><b>5&nbsp;km</b> Saint-Valery-sur-Somme</li>
+      <li><b>6&nbsp;km</b> équitation</li>
+      <li><b>7&nbsp;km</b> baignade</li>
+      <li><b>7&nbsp;km</b> Le&nbsp;Crotoy</li>
+      <li><b>8&nbsp;km</b> forêt</li>
+      <li><b>13&nbsp;km</b> piscine</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="avis">
+  <div class="wrap">
+    <p class="eyebrow">Ils sont venus</p>
+    <h2>Ce que disent les vacanciers</h2>
+    <div class="score">
+      <div class="big">4,7</div>
+      <div>
+        <div class="stars" aria-label="4,7 sur 5">★★★★★</div>
+        <div class="small">Note moyenne de 22 avis vérifiés sur Gîtes de France.</div>
+      </div>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <div class="stars" aria-label="5 sur 5">★★★★★</div>
+        <p>Un classeur rempli d’infos de balades à pied comme en vélo, les petits conseils de Sylvaine.</p>
+        <figcaption>Séjour de septembre 2026</figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="4 sur 5">★★★★<span style="opacity:.3">★</span></div>
+        <p>Gîte dans un endroit très calme, et proche de tout ce qu’il y a à découvrir.</p>
+        <figcaption>Annick, août 2026</figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 sur 5">★★★★★</div>
+        <p>Gîte agréable et calme, très bien situé dans la baie de Somme. Accueil très apprécié.</p>
+        <figcaption>Delphine, juillet 2026</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap prices">
+    <div>
+      <p class="eyebrow">Tarifs</p>
+      <h2>Prix et conditions</h2>
+      <table class="tarifs">
+        <thead><tr><th>Période</th><th style="text-align:right">Prix</th></tr></thead>
+        <tbody>
+          <tr><td>Basse saison, la semaine</td><td><em class="todo">… €</em></td></tr>
+          <tr><td>Moyenne saison, la semaine</td><td><em class="todo">… €</em></td></tr>
+          <tr><td>Haute saison, la semaine</td><td><em class="todo">… €</em></td></tr>
+          <tr><td>Ménage de fin de séjour (obligatoire)</td><td>60&nbsp;€</td></tr>
+          <tr><td>Dépôt de garantie</td><td>250&nbsp;€</td></tr>
+        </tbody>
+      </table>
+      <div class="incl">
+        <div><h3>Compris dans le prix</h3><ul><li>Eau et électricité</li><li>Chauffage (géothermie)</li><li>Lits faits à l’arrivée</li><li>Serviettes de toilette</li></ul></div>
+        <div><h3>En plus</h3><ul><li>Ménage obligatoire : 60&nbsp;€</li><li>Taxe de séjour, réglée avec le contrat</li></ul></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Disponibilités</p>
+      <div class="cal" id="cal">
+        <div class="cal-head">
+          <button type="button" data-step="-1" aria-label="Mois précédent">‹</button>
+          <strong id="calMonth"></strong>
+          <button type="button" data-step="1" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="grid" id="calGrid"></div>
+        <div class="legend"><span><i style="background:#E7F0E0"></i>Libre</span><span><i style="background:#F3DCD6"></i>Réservé</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">Exemple de calendrier : Sylvaine pourra y noter elle-même les semaines déjà louées.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Réserver</p>
+      <h2>Écrivez à Sylvaine</h2>
+      <p>Dites-lui vos dates et le nombre de personnes : vous recevrez une réponse directement, sans intermédiaire.</p>
+      <div class="host">
+        <div class="av" aria-hidden="true">S</div>
+        <div><strong>Sylvaine et Stéphane</strong><br><span class="small">Vos hôtes à Noyelles-sur-Mer · français et anglais</span></div>
+      </div>
+      <p class="small">Noyelles-sur-Mer, baie de Somme (80)<br><em class="todo">Téléphone à ajouter si vous le souhaitez</em></p>
+    </div>
+    <form id="form">
+      <div class="row">
+        <label>Votre nom<input name="nom" required autocomplete="name"></label>
+        <label>Votre e-mail<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Arrivée<input type="date" name="arrivee" required></label>
+        <label>Départ<input type="date" name="depart" required></label>
+      </div>
+      <label>Nombre de personnes
+        <select name="personnes"><option>1</option><option>2</option><option>3</option><option selected>4</option></select>
+      </label>
+      <label>Message<textarea name="message" placeholder="Une question, une demande particulière…"></textarea></label>
+      <button class="btn" type="submit">Envoyer ma demande</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="logo">La Suzettine</span>
+      <p style="margin:8px 0 0">Gîte labellisé Gîtes de France · Noyelles-sur-Mer, baie de Somme</p>
+    </div>
+    <div>
+      <p style="margin:0"><a href="#">Mentions légales</a> <em class="todo">à rédiger</em></p>
+      <p style="margin:8px 0 0">Site réalisé par Thomas Legros</p>
+    </div>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photos du gîte">
+  <img id="viewerImg" alt="">
+  <button class="close" type="button" aria-label="Fermer">×</button>
+  <button class="prev" type="button" aria-label="Photo précédente">‹</button>
+  <button class="next" type="button" aria-label="Photo suivante">›</button>
+  <div class="count" id="viewerCount"></div>
+</div>
+
+<script>
+  // Phone menu
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // The 18 photos of the listing (mock-up: shown from Gîtes de France; the final site will host Sylvaine's originals).
+  var BASE = 'https://www.gites-de-france.com/sites/default/files/styles/scale_w1500_h1500/public/images/386295/386295-';
+  var PHOTOS = [
+    ['0_G201812_2d9bfac4f50d726f2cea57c0917fcfa5.jpg?itok=V9etu8fR', 'La façade fleurie'],
+    ['1_G201812_57bb3df726699c85138a09e03acdf2c6.jpg?itok=0NReLfV0', 'L’entrée'],
+    ['2_G201812_7f388b5c3813683a8c92da1c46bbb40a.jpg?itok=13kkT_N1', 'La maison et sa cour'],
+    ['3_G201812_e74143e2f90324b723625d431ff04fc6.jpg?itok=gwGG8cVG', 'Le salon'],
+    ['4_G201812_6ba15c23cf95e8059f1bbb8363de6ec2.jpg?itok=EEKG3OOp', 'Le salon'],
+    ['5_G201812_b83ed717598fea1b61f64385e86ba6f8.jpg?itok=NeR7Y-1B', 'La cuisine'],
+    ['6_G201812_72facfb79a7858c9c83d0e5b672c20c4.jpg?itok=QHMsjMIh', 'La cuisine'],
+    ['7_G201812_1c7bc0a182646ee648d331b7ae1414c8.jpg?itok=3lYSJQfd', 'Chambre 1, lit de 160'],
+    ['8_G201812_e7a3422a2b92188caeb47b4f344e26e8.jpg?itok=hIRrtICR', 'Chambre 1'],
+    ['9_G201812_3f6eece31ea2c359416531f54d637c0c.jpg?itok=Nfv6JDba', 'Chambre 2, deux lits de 90'],
+    ['10_G201812_0dbbcbf07a5e970765cf40673d43e02b.jpg?itok=7KdImofm', 'Chambre 2'],
+    ['11_G201812_a1938bebf4c3dba933c651ed8b89e334.jpg?itok=1CEcIpiA', 'La salle d’eau'],
+    ['12_G201812_84638118547e4fd45985e14ac454f77a.jpg?itok=HelgHGR8', 'La douche'],
+    ['13_G201812_ecee71db4625f35e4560ad2d828dba43.jpg?itok=0IESVcYt', 'Les WC'],
+    ['14_G201812_e1221d2af5ddf59a819be59a9aafb581.jpg?itok=OeDzuZXV', 'La terrasse'],
+    ['15_G201812_78f9177b810860d5f83407da07b14cba.jpg?itok=gQIzauVR', 'Les légumes du jardin'],
+    ['16_G201812_3ebf0a800f7caeb4733868ce2dd50779.jpg?itok=qs7BU5wJ', 'La baie de Somme'],
+    ['17_G201812_90380e4e03cb291c34e38d7a69c900d5.jpg?itok=EVdxv0uy', 'Les prés salés']
+  ];
+  var viewer = document.getElementById('viewer');
+  var vImg = document.getElementById('viewerImg');
+  var vCount = document.getElementById('viewerCount');
+  var current = 0, opener = null;
+  function show(i) {
+    current = (i + PHOTOS.length) % PHOTOS.length;
+    vImg.src = BASE + PHOTOS[current][0];
+    vImg.alt = PHOTOS[current][1];
+    vCount.textContent = PHOTOS[current][1] + ' · ' + (current + 1) + ' / ' + PHOTOS.length;
+  }
+  function openViewer(i, from) {
+    opener = from; show(i); viewer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    viewer.querySelector('.close').focus();
+  }
+  function closeViewer() {
+    viewer.classList.remove('open'); document.body.style.overflow = '';
+    if (opener) opener.focus();
+  }
+  document.getElementById('gallery').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) openViewer(Number(b.getAttribute('data-i')), b);
+  });
+  viewer.querySelector('.close').addEventListener('click', closeViewer);
+  viewer.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+  viewer.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Swipe on phones
+  var startX = null;
+  viewer.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  // Availability calendar. Booked stays: [first night, departure day), 'YYYY-MM-DD'.
+  // Example data only, the owner will replace it.
+  var BOOKED = [
+    ['2026-12-19', '2026-12-26'],
+    ['2027-01-02', '2027-01-05'],
+    ['2027-02-13', '2027-02-20']
+  ];
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function isBooked(s) { for (var i = 0; i < BOOKED.length; i++) { if (s >= BOOKED[i][0] && s < BOOKED[i][1]) return true; } return false; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var first = new Date(today.getFullYear(), today.getMonth(), 1);
+  var offset = 0;
+  var monthEl = document.getElementById('calMonth');
+  var gridEl = document.getElementById('calGrid');
+  var prevBtn = document.querySelector('[data-step="-1"]');
+  function render() {
+    var m = new Date(first.getFullYear(), first.getMonth() + offset, 1);
+    monthEl.textContent = m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    var html = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'].map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+    var lead = (m.getDay() + 6) % 7;
+    for (var i = 0; i < lead; i++) html += '<div></div>';
+    var days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    for (var d = 1; d <= days; d++) {
+      var day = new Date(m.getFullYear(), m.getMonth(), d);
+      var s = iso(day);
+      var cls = day < today ? 'passe' : (isBooked(s) ? 'pris' : '');
+      html += '<div class="d ' + cls + '">' + d + '</div>';
+    }
+    gridEl.innerHTML = html;
+    prevBtn.disabled = offset === 0;
+  }
+  document.getElementById('cal').addEventListener('click', function (e) {
+    var step = e.target.getAttribute('data-step');
+    if (!step) return;
+    offset = Math.max(0, Math.min(17, offset + Number(step)));
+    render();
+  });
+  render();
+
+  // Booking form: opens the visitor's mail app with the request filled in.
+  var form = document.getElementById('form');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    if (f.depart.value && f.arrivee.value && f.depart.value <= f.arrivee.value) {
+      msg.style.color = '#A8432F';
+      msg.textContent = 'La date de départ doit être après la date d’arrivée.';
+      return;
+    }
+    var body = 'Bonjour Sylvaine,\n\nJe souhaite réserver La Suzettine du ' + f.arrivee.value + ' au ' + f.depart.value +
+      ' pour ' + f.personnes.value + ' personne(s).\n\n' + f.message.value + '\n\n' + f.nom.value + '\n' + f.email.value;
+    // Mock-up: the real address will be set with the owner.
+    var to = 'adresse-a-confirmer@exemple.fr';
+    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Demande de réservation – La Suzettine') + '&body=' + encodeURIComponent(body);
+    msg.style.color = '';
+    msg.textContent = 'Votre logiciel de messagerie s’ouvre avec la demande déjà écrite.';
+  });
+</script>
+</body>
+</html>
